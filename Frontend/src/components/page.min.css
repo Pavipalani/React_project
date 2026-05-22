@@ -1,0 +1,85 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f4f7fc;
+  font-family: Arial, sans-serif;
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.auth-card {
+  width: 900px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.left-panel {
+  background: linear-gradient(135deg, #16e249, #0056d2);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  text-align: center;
+}
+
+.left-panel h1 {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.left-panel p {
+  margin-top: 15px;
+  font-size: 18px;
+}
+
+.form-panel {
+  padding: 50px;
+}
+
+.form-control {
+  height: 50px;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  height: 50px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.switch-link {
+  color: #8107b1;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.switch-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .left-panel {
+    display: none;
+  }
+
+  .auth-card {
+    width: 100%;
+  }
+
+  .form-panel {
+    padding: 30px;
+  }
+}
