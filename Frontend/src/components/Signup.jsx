@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import "./page.min.css";
 import axios from 'axios';
-function Signup({ switchToLogin }) {
+import {useNavigate} from "react-router-dom";
+function Signup() {
+  const nav= useNavigate();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -26,11 +29,16 @@ function Signup({ switchToLogin }) {
 
   try {
     const response = await axios.post(
-      "http://localhost:5000/signup",
-      formData
+      `${import.meta.env.VITE_API_URL}/signup`,
+      {
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+      }
     );
 
     alert(response.data.message);
+    console.log(response.message);
 
   } catch (error) {
     console.log(error);
@@ -105,13 +113,13 @@ function Signup({ switchToLogin }) {
               />
             </div>
 
-            <button className="btn btn-primary w-100">
+            <button type="submit" className="btn btn-primary w-100">
               Signup
             </button>
 
             <p className="text-center mt-3">
               Already have an account?{" "}
-              <span className="switch-link" onClick={switchToLogin}>
+              <span className="switch-link" onClick={()=> nav("/login")}>
                 Login
               </span>
             </p>

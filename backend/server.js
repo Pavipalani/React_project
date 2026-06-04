@@ -2,18 +2,19 @@ const express = require("express");
 const mysql = require("mysql2");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
-
+require("dotenv").config();
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
 /* MySQL Connection */
+
 const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "root",
-  database: "exp_auth_db",
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DATABASE,
 });
 
 db.connect((err) => {
@@ -91,4 +92,5 @@ app.post("/login", (req, res) => {
 
 app.listen(5000, () => {
   console.log("Server Running on Port 5000");
+  console.log(`http://localhost:5000`);
 });

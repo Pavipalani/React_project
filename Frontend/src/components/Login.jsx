@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import "./page.min.css";
 import axios from 'axios';
-function Login({ switchToSignup }) {
+import { useNavigate } from "react-router-dom";
+function Login() {
+  const nav = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -20,18 +22,26 @@ function Login({ switchToSignup }) {
   try {
 
     const response = await axios.post(
-      "http://localhost:5000/login",
+      `${import.meta.env.VITE_API_URL}/login`,
       formData
     );
+    
 
     alert(response.data.message);
 
     console.log(response.data);
-
+    if(response.data.message ==="Login Successful"){
+    localStorage.setItem(
+    "user",
+    JSON.stringify(response.data.user)
+    );
+    nav("/");
+    }
   } catch (error) {
     console.log(error);
   }
 };
+
 
   return (
     <div className="auth-container">
@@ -81,7 +91,8 @@ function Login({ switchToSignup }) {
 
             <p className="text-center mt-3">
               Don't have an account?{" "}
-              <span className="switch-link" onClick={switchToSignup}>
+              <span className="switch-link" 
+              onClick={() => nav("/signup")} >
                 Signup
               </span>
             </p>
@@ -95,3 +106,10 @@ function Login({ switchToSignup }) {
 }
 
 export default Login;
+
+
+
+
+
+
+

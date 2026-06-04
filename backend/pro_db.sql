@@ -1,5 +1,5 @@
-create database if not exists exp_auth_db;
-use exp_auth_db;
+create database if not exists pro_db;
+use pro_db;
 
 create table users(
 id int primary key auto_increment,
