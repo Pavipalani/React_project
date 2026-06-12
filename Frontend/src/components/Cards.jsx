@@ -20,6 +20,8 @@ function Cards() {
   ];
 
   return (
+      <section className="bg-light rounded-5 py-3 shadow-sm">
+        <div className="my-4">
     <div className="row g-4">
       {categories.map((cat, idx) => (
         <div className="col-md-4" key={idx}>
@@ -38,6 +40,10 @@ function Cards() {
         </div>
       ))}
     </div>
+    </div>
+    </section>
+    
+    
   );
 }
 

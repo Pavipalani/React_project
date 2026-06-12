@@ -37,3 +37,73 @@
   color: #198754 !important;
   transition: color 0.15s ease;
 }
+:root {
+  --primary-green: #2ecc71;
+  --dark-forest: #1b4d3e;
+}
+
+body {
+  font-family: 'Inter', sans-serif; /* Cleaner than default fonts */
+  background-color: #f8fafc;
+}
+
+/* Smooth transitions for all interactive elements */
+.btn, .card, .nav-link {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Subtle hover lift effect for cards */
+.card:hover {
+  transform: translateY(-8px);
+  shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+.nav-link:hover {
+  color: #198754 !important;
+  transition: 0.3s;
+}
+/* Smooth generic transitions */
+.transition-all {
+  transition: all 0.25s ease-in-out;
+}
+
+/* Logo tiny subtle float on hover */
+.logo-bounce:hover .logo-bounce span:first-child {
+  transform: scale(1.15) rotate(10deg);
+}
+.logo-bounce span {
+  transition: transform 0.2s ease;
+}
+
+/* Animated Active Navigation Underline Indicator */
+.active-nav-link::after {
+  content: '';
+  position: absolute;
+  width: 40%;
+  height: 3px;
+  background-color: #198754;
+  bottom: -4px;
+  left: 30%;
+  border-radius: 2px;
+}
+
+/* Hover link changes color smoothly */
+.hover-success:hover {
+  color: #198754 !important;
+}
+
+/* Gentle lifting physics feel for action buttons */
+.btn-hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.btn-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(25, 135, 84, 0.15);
+}
+
+/* Profile micro-interaction */
+.profile-badge {
+  transition: background-color 0.2s ease;
+}
+.profile-badge:hover {
+  background-color: #e2e8f0 !important;
+}

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./page.min.css";
+import "../components/page.min.css";
 import axios from 'axios';
 import { useNavigate } from "react-router-dom";
 function Login() {
